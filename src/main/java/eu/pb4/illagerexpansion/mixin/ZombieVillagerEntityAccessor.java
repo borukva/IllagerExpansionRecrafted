@@ -1,14 +1,14 @@
 package eu.pb4.illagerexpansion.mixin;
 
-import net.minecraft.world.entity.monster.zombie.ZombieVillager;
+import net.minecraft.entity.mob.ZombieVillagerEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
-@Mixin(ZombieVillager.class)
+@Mixin(ZombieVillagerEntity.class)
 public interface ZombieVillagerEntityAccessor {
     @Accessor
-    int getVillagerConversionTime();
+    int getConversionTimer();
 
     @Accessor
-    void setVillagerConversionTime(int conversionTimer);
+    void setConversionTimer(int conversionTimer);
 }

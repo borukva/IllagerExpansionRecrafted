@@ -1,20 +1,16 @@
 package eu.pb4.illagerexpansion.item.custom;
 
 import eu.pb4.illagerexpansion.poly.PolymerAutoItem;
-import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.HoeItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ToolMaterial;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.block.BlockState;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.item.*;
+import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.util.math.BlockPos;
 import org.jetbrains.annotations.Nullable;
 import xyz.nucleoid.packettweaker.PacketContext;
 
 public class PlatinumHoeItem extends HoeItem implements PolymerAutoItem {
-    public PlatinumHoeItem(ToolMaterial material, float attackDamage, float attackSpeed,  Properties settings) {
+    public PlatinumHoeItem(ToolMaterial material, float attackDamage, float attackSpeed,  Settings settings) {
         super(material, attackDamage, attackSpeed, settings);
     }
 
@@ -24,13 +20,13 @@ public class PlatinumHoeItem extends HoeItem implements PolymerAutoItem {
     }
 
     @Override
-    public boolean handleMiningOnServer(ItemStack tool, BlockState targetBlock, BlockPos pos, ServerPlayer player) {
+    public boolean handleMiningOnServer(ItemStack tool, BlockState targetBlock, BlockPos pos, ServerPlayerEntity player) {
         return false;
     }
 
     @Override
-    public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
+    public void postHit(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         PlatinumSwordItem.applyEffects(stack, target, attacker);
-        super.hurtEnemy(stack, target, attacker);
+        super.postHit(stack, target, attacker);
     }
 }
