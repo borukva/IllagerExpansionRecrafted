@@ -150,7 +150,7 @@ public class InvokerFangsEntity
     }
     protected void knockback(LivingEntity target) {
         this.knockBack(target);
-        target.knockedBack = true;
+        target.velocityModified = true;
     }
 
     public float getAnimationProgress(float tickDelta) {
