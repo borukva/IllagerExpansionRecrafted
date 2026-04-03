@@ -55,7 +55,7 @@ public class ImbuingTableGui extends SimpleGui {
         this.setSlotRedirect(18 + 7, new Slot(this.input, 2, 134, 54) {
             @Override
             public boolean canInsert(ItemStack stack) {
-                return stack.isOf(ItemRegistry.HALLOWED_GEM);
+                return stack.isOf(net.minecraft.registry.Registries.ITEM.get(net.minecraft.util.Identifier.of("enderscape", "nebulite")));
             }
         });
 
